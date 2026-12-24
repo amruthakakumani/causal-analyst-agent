@@ -1,0 +1,53 @@
+# Causal Inference Agent: Did the Programme Really Work?
+
+Can an AI analyst tell a real effect from a misleading one? This project builds the statistical tools first and checks them against a real experiment. The agent that chooses between them comes next.
+
+**Who it is for:** analysts deciding whether to keep or expand a programme when no randomised experiment is available.
+
+## The test case
+
+In the 1970s, a US job-training programme picked trainees at random, which gives a trustworthy estimate of its effect: about **+$1,794** in yearly earnings. Now throw the random control group away and compare the same trainees with ordinary survey respondents, as analysts often have to. Which methods still find the answer?
+
+| Method | Estimated effect | 95% CI |
+|---|---|---|
+| **Experiment (benchmark)** | **+$1,794** | $571 to $2,964 |
+| Naive comparison | −$8,498 | −$9,581 to −$7,407 |
+| Regression adjustment | +$690 | −$460 to $1,898 |
+| Propensity weighting | +$1,590 | $21 to $3,160 |
+
+The naive comparison gets the sign wrong: it makes helpful training look harmful, because survey respondents already earned far more. Weighting lands closest to the experiment, though its interval is wide and also contains the regression estimate.
+
+**The catch:** only a few survey respondents resemble the trainees. After weighting, 15,992 of them carry the information of about 104. Full numbers: [`results/lalonde.json`](results/lalonde.json).
+
+## Run it
+
+```bash
+pip install -e ".[dev]"
+causal-analyst    # downloads the data, reproduces the table
+pytest
+```
+
+## How it works
+
+- **`estimators.py`**: the three methods, with intervals from resampling people 500 times.
+- **`diagnostics.py`**: checks how similar the groups are, and how many people the weighted group is really worth.
+- **Tests** use simulated data with a known effect, so a biased method fails.
+
+## Limits
+
+- **One dataset.** Doing well here does not show that weighting wins in general.
+- **Unmeasured differences stay hidden.** Every method here assumes the recorded covariates capture what matters. Only the experiment can check that.
+- **The AI agent is not built yet.**
+
+## Next
+
+- [ ] Compare several propensity specifications and report all of them
+- [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
+- [ ] Doubly robust estimator that combines regression and weighting
+- [ ] Matching, and trimming people with no comparable counterpart
+- [ ] Sensitivity analysis: how strong would a hidden confounder have to be?
+- [ ] Written guide for choosing a method, to become the agent's reference material (RAG)
+- [ ] Agent that runs the diagnostics, picks a method and explains its choice
+- [ ] Score the agent on simulated studies where the right answer is known
+
+Data: LaLonde (1986) and Dehejia and Wahba (1999), downloaded from [Rdatasets](https://vincentarelbundock.github.io/Rdatasets/).
