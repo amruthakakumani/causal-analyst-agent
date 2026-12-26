@@ -19,6 +19,8 @@ The naive comparison gets the sign wrong: it makes helpful training look harmful
 
 **The catch:** only a few survey respondents resemble the trainees. After weighting, 15,992 of them carry the information of about 104. Full numbers: [`results/lalonde.json`](results/lalonde.json).
 
+**Can those intervals be trusted?** In 400 simulated studies with a known effect, weighting's 95% interval held the truth 94% of the time, but would have missed an effect of this size about 4 times in 10. Regression's held it only 79% of the time when its straight-line assumption was wrong. [Full simulation](docs/simulation.md).
+
 ## Run it
 
 ```bash
@@ -41,7 +43,7 @@ pytest
 
 ## Next
 
-- [ ] Check the intervals on simulated studies with a known effect ([plan](docs/simulation-plan.md), in progress)
+- [x] Check the intervals on [simulated studies with a known effect](docs/simulation.md)
 - [ ] Compare several propensity specifications and report all of them
 - [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
 - [ ] Doubly robust estimator that combines regression and weighting

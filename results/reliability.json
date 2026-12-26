@@ -1,0 +1,58 @@
+{
+  "studies": 400,
+  "resamples": 200,
+  "worlds": {
+    "straight": {
+      "naive": {
+        "bias": -9190,
+        "bias_simulation_error": 29,
+        "typical_error": 9208,
+        "coverage": 0.0,
+        "power": 1.0,
+        "average_interval_width": 2117
+      },
+      "regression": {
+        "bias": -1,
+        "bias_simulation_error": 29,
+        "typical_error": 573,
+        "coverage": 0.9275,
+        "power": 0.8975,
+        "average_interval_width": 2077
+      },
+      "weighting": {
+        "bias": 9,
+        "bias_simulation_error": 42,
+        "typical_error": 846,
+        "coverage": 0.94,
+        "power": 0.6175,
+        "average_interval_width": 3219
+      }
+    },
+    "curved": {
+      "naive": {
+        "bias": -9769,
+        "bias_simulation_error": 27,
+        "typical_error": 9783,
+        "coverage": 0.0,
+        "power": 1.0,
+        "average_interval_width": 2153
+      },
+      "regression": {
+        "bias": -594,
+        "bias_simulation_error": 28,
+        "typical_error": 816,
+        "coverage": 0.7925,
+        "power": 0.5925,
+        "average_interval_width": 2103
+      },
+      "weighting": {
+        "bias": -16,
+        "bias_simulation_error": 42,
+        "typical_error": 845,
+        "coverage": 0.945,
+        "power": 0.6025,
+        "average_interval_width": 3227
+      }
+    }
+  }
+}
