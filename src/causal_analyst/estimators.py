@@ -11,6 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from .data import COVARIATES, Study
 
 Estimator = Callable[[Study], float]
+PENALTY = 1e-4
 
 
 def difference_in_means(study: Study) -> float:
@@ -25,18 +26,23 @@ def regression(study: Study) -> float:
     return float((study.y[study.treated] - design[study.treated] @ coefficients).mean())
 
 
-def propensity(study: Study) -> np.ndarray:
-    """Probability of being trained.
+def propensity_features(study: Study) -> np.ndarray:
+    """Covariates, squared age and education, and zero-earnings flags, standardised.
 
-    Squared age and education and zero-earnings flags follow the kind of
-    specification Dehejia and Wahba used. They were fixed before seeing results.
+    This follows the kind of specification Dehejia and Wahba used. It was fixed
+    before seeing results.
     """
     column = {name: study.x[:, i] for i, name in enumerate(COVARIATES)}
     features = np.column_stack(
         [study.x, column["age"] ** 2, column["educ"] ** 2, column["re74"] == 0, column["re75"] == 0]
     )
-    features = StandardScaler().fit_transform(features)
-    model = LogisticRegression(alpha=1e-4, solver="newton-cholesky", max_iter=200)
+    return StandardScaler().fit_transform(features)
+
+
+def propensity(study: Study) -> np.ndarray:
+    """Probability of being trained."""
+    features = propensity_features(study)
+    model = LogisticRegression(alpha=PENALTY, solver="newton-cholesky", max_iter=200)
     return model.fit(features, study.treated).predict_proba(features)[:, 1]
 
 
