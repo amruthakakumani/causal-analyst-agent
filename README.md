@@ -44,7 +44,7 @@ pytest
 ## Next
 
 - [x] Check the intervals on [simulated studies with a known effect](docs/simulation.md)
-- [ ] Compare several propensity specifications and report all of them
+- [ ] Compare several propensity specifications and report all of them ([plan](docs/specifications-plan.md), in progress)
 - [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
 - [ ] Doubly robust estimator that combines regression and weighting
 - [ ] Matching, and trimming people with no comparable counterpart
