@@ -37,3 +37,9 @@ def test_choice_takes_the_best_balance_but_not_from_too_few_people():
     assert choose_model(scores) == "b"
     with pytest.raises(ValueError, match="too few"):
         choose_model({"c": scores["c"]})
+
+
+def test_an_item_that_never_varies_is_not_a_problem():
+    x = np.random.default_rng(2).normal(5, 1, size=(100, len(COVARIATES)))  # no zero earnings
+    _, size = worst_imbalance(Study(x, np.arange(100) < 50, np.zeros(100)), np.ones(100))
+    assert np.isfinite(size)

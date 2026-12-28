@@ -8,7 +8,7 @@ from causal_analyst.estimators import (
     regression,
     weighting,
 )
-from causal_analyst.fast import FastStudy
+from causal_analyst.fast import FastStudy, WeightedModel, fit_logistic
 
 SLOW = [difference_in_means, regression, weighting]
 
@@ -50,3 +50,28 @@ def test_bootstrap_keeps_both_group_sizes(study, fast, monkeypatch):
     fast.bootstrap(4, np.random.default_rng(2))
     assert {int(c[study.treated].sum()) for c in seen} == {int(study.treated.sum())}
     assert {int(c.sum()) for c in seen} == {len(study.y)}
+
+
+def test_weighted_model_matches_the_published_method(study, fast):
+    model = WeightedModel(propensity_features(study), study.treated)
+    assert model.effect(study.y) == pytest.approx(weighting(study), abs=2)
+    counts = np.random.default_rng(3).integers(0, 3, len(study.y))
+    assert model.effect(study.y, counts) == pytest.approx(fast.estimates(counts)[2, 0])
+
+
+def test_same_seed_gives_paired_resamples(study):
+    model = WeightedModel(propensity_features(study), study.treated)
+    first, second = model.bootstrap(study.y, 5, seed=1), model.bootstrap(study.y + 100, 5, seed=1)
+    assert np.allclose(first, second)  # adding the same amount for everyone changes nothing
+    assert not np.allclose(first, model.bootstrap(study.y, 5, seed=2))
+
+
+def test_fit_survives_groups_that_barely_overlap():
+    """One feature almost separates the groups, which makes a plain Newton step overshoot."""
+    x = np.linspace(-3, 3, 400)
+    target = x > 0
+    target[[195, 205]] = [True, False]
+    design = np.column_stack([x * 10, np.ones(400)])
+    beta = fit_logistic(design, target, np.ones(400), np.zeros(2))
+    p = 1 / (1 + np.exp(-(design @ beta)))
+    assert np.abs(design.T @ (p - target)).max() < 0.01

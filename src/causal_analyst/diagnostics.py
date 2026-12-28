@@ -31,11 +31,12 @@ def checklist(x: np.ndarray) -> dict[str, np.ndarray]:
 def worst_imbalance(study: Study, weights: np.ndarray) -> tuple[str, float]:
     """The checklist item that differs most between the groups, and by how much."""
     t, c = study.treated, ~study.treated
-    gaps = {
-        name: abs(values[t].mean() - np.average(values[c], weights=weights[c]))
-        / values[t].std(ddof=1)
-        for name, values in checklist(study.x).items()
-    }
+    gaps = {}
+    for name, values in checklist(study.x).items():
+        spread = values[t].std(ddof=1)
+        gap = abs(values[t].mean() - np.average(values[c], weights=weights[c]))
+        # If the trained are all alike on this item, report the plain difference.
+        gaps[name] = gap / spread if spread > 0 else gap
     worst = max(gaps, key=gaps.__getitem__)
     return worst, float(gaps[worst])
 

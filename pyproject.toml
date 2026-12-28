@@ -7,7 +7,7 @@ name = "causal-analyst"
 version = "0.1.0"
 description = "Causal estimates checked against a real experiment, on the way to an AI analyst agent"
 requires-python = ">=3.12"
-dependencies = ["numpy>=1.26", "scikit-learn>=1.10"]
+dependencies = ["numpy>=1.26", "scikit-learn>=1.10", "scipy>=1.11"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
