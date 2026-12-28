@@ -21,6 +21,8 @@ The naive comparison gets the sign wrong: it makes helpful training look harmful
 
 **Can those intervals be trusted?** In 400 simulated studies with a known effect, weighting's 95% interval held the truth 94% of the time, but would have missed an effect of this size about 4 times in 10. Regression's held it only 79% of the time when its straight-line assumption was wrong. [Full simulation](docs/simulation.md).
 
+**Does the choice of model matter?** Yes. Four defensible propensity models put the effect anywhere from +$1,180 to +$1,842, and leaving out past earnings flips it to −$2,804. [All five models](docs/specifications.md).
+
 ## Run it
 
 ```bash
@@ -44,7 +46,7 @@ pytest
 ## Next
 
 - [x] Check the intervals on [simulated studies with a known effect](docs/simulation.md)
-- [ ] Compare several propensity specifications and report all of them ([plan](docs/specifications-plan.md), in progress)
+- [ ] Compare several propensity specifications and report all of them ([real data done](docs/specifications.md), simulation next)
 - [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
 - [ ] Doubly robust estimator that combines regression and weighting
 - [ ] Matching, and trimming people with no comparable counterpart

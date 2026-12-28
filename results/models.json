@@ -1,0 +1,86 @@
+{
+  "chosen_by_balance": "published",
+  "resamples": 500,
+  "models": {
+    "no earnings history": {
+      "worst_imbalance": 1.6157,
+      "worst_item": "re75",
+      "effective_controls": 616.1,
+      "effect": -2804,
+      "ci95": [
+        -3939,
+        -1537
+      ],
+      "minus_published": -4397,
+      "minus_published_ci95": [
+        -5529,
+        -3295
+      ],
+      "distance_from_experiment": -4599
+    },
+    "simple": {
+      "worst_imbalance": 0.5611,
+      "worst_item": "re74 is zero",
+      "effective_controls": 416.7,
+      "effect": 1180,
+      "ci95": [
+        11,
+        2476
+      ],
+      "minus_published": -413,
+      "minus_published_ci95": [
+        -1258,
+        404
+      ],
+      "distance_from_experiment": -614
+    },
+    "published": {
+      "worst_imbalance": 0.1096,
+      "worst_item": "age",
+      "effective_controls": 103.6,
+      "effect": 1593,
+      "ci95": [
+        38,
+        3166
+      ],
+      "minus_published": 0,
+      "minus_published_ci95": [
+        0,
+        0
+      ],
+      "distance_from_experiment": -201
+    },
+    "curved earnings": {
+      "worst_imbalance": 0.1135,
+      "worst_item": "age",
+      "effective_controls": 102.6,
+      "effect": 1570,
+      "ci95": [
+        -17,
+        3153
+      ],
+      "minus_published": -23,
+      "minus_published_ci95": [
+        -192,
+        211
+      ],
+      "distance_from_experiment": -224
+    },
+    "every pair": {
+      "worst_imbalance": 0.1983,
+      "worst_item": "age",
+      "effective_controls": 67.1,
+      "effect": 1842,
+      "ci95": [
+        128,
+        3653
+      ],
+      "minus_published": 249,
+      "minus_published_ci95": [
+        -424,
+        1012
+      ],
+      "distance_from_experiment": 48
+    }
+  }
+}
