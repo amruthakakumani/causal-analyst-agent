@@ -18,3 +18,31 @@ def balance(study: Study, weights: np.ndarray | None = None) -> dict[str, float]
 def effective_sample_size(weights: np.ndarray) -> float:
     """How many equally weighted people the weighted group is worth."""
     return float(weights.sum() ** 2 / (weights**2).sum())
+
+
+def checklist(x: np.ndarray) -> dict[str, np.ndarray]:
+    """What every propensity model is judged on, whatever the model itself includes."""
+    column = {name: x[:, i] for i, name in enumerate(COVARIATES)}
+    squares = {f"{name} squared": column[name] ** 2 for name in ("age", "educ", "re74", "re75")}
+    zeros = {f"{name} is zero": (column[name] == 0).astype(float) for name in ("re74", "re75")}
+    return column | squares | zeros
+
+
+def worst_imbalance(study: Study, weights: np.ndarray) -> tuple[str, float]:
+    """The checklist item that differs most between the groups, and by how much."""
+    t, c = study.treated, ~study.treated
+    gaps = {
+        name: abs(values[t].mean() - np.average(values[c], weights=weights[c]))
+        / values[t].std(ddof=1)
+        for name, values in checklist(study.x).items()
+    }
+    worst = max(gaps, key=gaps.__getitem__)
+    return worst, float(gaps[worst])
+
+
+def choose_model(scores: dict[str, dict], minimum_people: float = 30) -> str:
+    """Best balance wins, among models resting on enough people. Never sees earnings in 1978."""
+    allowed = {n: s for n, s in scores.items() if s["effective_controls"] >= minimum_people}
+    if not allowed:
+        raise ValueError("every model rests on too few people")
+    return min(allowed, key=lambda name: allowed[name]["worst_imbalance"])
