@@ -43,6 +43,16 @@ There are no significance tests. The question is how far the answer moves, not w
 
 Real data cannot show which model is right. As in the [first simulation](simulation-plan.md), studies will be generated with a known effect, but this time training will follow the **every pair** model. Each simpler model is then wrong by design, and its bias and coverage can be measured. The same 92% limit marks an unreliable interval.
 
+*Details added on 29 December, before running it.* The paragraph above did not say how earnings are made, and that matters: a wrong training model only causes bias if the thing it leaves out also affects earnings. So each study gets three versions of earnings:
+
+| World | How untrained earnings are predicted |
+|---|---|
+| Straight | a straight line, as in the first simulation |
+| Curved | adds squares and zero-earnings flags, as in the first simulation |
+| **Pairs** | uses every term in the every pair model |
+
+The **pairs** world is the main one, because there the simpler models leave out something that affects both training and earnings. All five models are fitted to every study. There are 400 studies with 200 resamples each and a true effect of $0, as before. Bias, coverage, typical error and interval width are reported for every model and world.
+
 ## Expectations
 
 1. **No earnings history** gives a clearly worse answer: its interval does not contain $1,794.

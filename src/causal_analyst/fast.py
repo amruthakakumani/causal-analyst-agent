@@ -113,6 +113,10 @@ class WeightedModel:
         self._start = np.zeros(self._features.shape[1])
         self._start = fit_logistic(self._features, treated, np.ones(len(treated)), self._start)
 
+    def chance(self) -> np.ndarray:
+        """Each person's fitted probability of being trained."""
+        return expit(self._features @ self._start)
+
     def weights(self, counts: np.ndarray | None = None) -> np.ndarray:
         """Trained people keep their count. Untrained people are weighted to resemble them."""
         counts = np.ones(len(self._treated)) if counts is None else counts
