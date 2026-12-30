@@ -1,7 +1,5 @@
 # How much does the answer depend on the propensity model?
 
-**Status: real data done, simulation still to come.**
-
 **Quite a lot.** Four defensible models put the effect of training anywhere from +$1,180 to +$1,842 a year. Leaving out past earnings flips the answer to −$2,804.
 
 The [plan](specifications-plan.md), with the five models and the rule for choosing one, was committed before any new model was fitted.
@@ -38,12 +36,39 @@ Every pair landed $48 from the experiment's +$1,794, closer than any other model
 1. **No earnings history gives a clearly worse answer:** held. Its interval is entirely below zero. The balance check exposed the problem without needing the experiment, because the checklist includes earnings even when the model does not.
 2. **The other four span more than $500:** held. They span $662.
 3. **Every pair has the best balance and the fewest effective people:** half wrong. It has the fewest people, but only the third-best balance. Adding terms does not guarantee better balance for these weights.
-4. **Coverage in the simulation:** not tested yet.
+4. **Coverage in the simulation falls below 92% for at least one simpler model:** held. See below.
+
+## Then a simulation, where the right model is known
+
+```bash
+python -m causal_analyst.model_reliability           # about 35 minutes on 4 cores
+python -m causal_analyst.model_reliability --saved   # seconds, from the saved studies
+```
+
+In 400 simulated studies, who gets trained follows the every pair model, so the other four are wrong by design. The true effect is $0. In the main version, called pairs, earnings depend on those same terms.
+
+| Model | Bias | Typical error | Coverage of 95% interval | Average interval width |
+|---|---|---|---|---|
+| No earnings history | −$4,364 | $4,408 | **0%** | $2,551 |
+| Simple | −$314 | **$672** | 92.5% | $2,366 |
+| Published | −$199 | $798 | 94.3% | $3,063 |
+| Curved earnings | −$217 | $811 | 94.8% | $3,109 |
+| Every pair (the right model) | −$19 | $936 | 96.0% | $3,695 |
+
+Bias is known to within about $90. Coverage is known to about ±2.5 points, so 92.5% cannot be told apart from the 92% limit. Every model could be fitted in every study.
+
+The other two versions of earnings are in [`results/model_reliability.json`](../results/model_reliability.json). The one clear difference is that the simple model becomes unreliable when earnings are curved: its bias is −$527 and its coverage 87.8%.
+
+- **Leaving out past earnings is fatal.** The interval never held the truth, in any version.
+- **Being somewhat wrong did little damage.** The published model has a real bias of about −$200, but that is small next to its typical error of $798, so its intervals still held the truth about as often as they should.
+- **The right model was not the most accurate (exploratory).** Its bias is close to zero, but it relies on fewer people and varies more from study to study. The published model's typical error was $138 smaller (95% CI $91 to $190), and the simple model's $264 smaller ($188 to $338).
+- **More accurate does not mean safer.** The simple model has the smallest typical error, yet it is the only one of the four whose coverage fell below 92% in any version.
 
 ## What an analyst should take from this
 
 - Report the range across defensible models, not one number.
 - Check balance on important covariates even when the model leaves them out.
+- Do not add every possible term by default. Extra terms remove some bias but make the answer less steady.
 - All four defensible estimates are positive, but one interval includes zero and the others only just exclude it.
 
 ## Limits
@@ -52,3 +77,4 @@ Every pair landed $48 from the experiment's +$1,794, closer than any other model
 - The published model's estimate was known before the plan was written.
 - These numbers come from a more fully converged fit than the main table in the README, so the published model shows +$1,593 here and +$1,590 there. All five estimates match scikit-learn run to full convergence.
 - Five models and one dataset.
+- The simulation is built from this dataset, with one way of deciding who is trained and the same effect for everyone. In other data, a too-simple model could do more harm.

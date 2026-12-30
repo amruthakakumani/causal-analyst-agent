@@ -4,7 +4,7 @@ import pytest
 from causal_analyst import model_reliability
 from causal_analyst.data import COVARIATES, Study
 from causal_analyst.fast import WeightedModel
-from causal_analyst.model_reliability import effects, one_study, run, summarise
+from causal_analyst.model_reliability import effects, extra_error, one_study, run, summarise
 from causal_analyst.simulate import build_pair_population
 from causal_analyst.specifications import MODELS, features
 
@@ -54,3 +54,15 @@ def test_a_model_that_does_not_converge_is_recorded(population, monkeypatch):
 
     monkeypatch.setattr(model_reliability, "WeightedModel", fail)
     assert one_study(population, draws=2, seed=0) == dict.fromkeys(MODELS)
+
+
+def test_extra_error_compares_models_on_the_same_studies():
+    def found(effect):
+        return {"effect": [effect] * 3}
+
+    studies = [
+        {**dict.fromkeys(MODELS, found(sign * 300)), "every pair": found(sign * 100)}
+        for sign in (1, -1) * 20
+    ]
+    result = extra_error(studies)["pairs"]["simple"]
+    assert result == {"difference": 200, "ci95": [200, 200]}

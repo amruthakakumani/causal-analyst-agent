@@ -1,0 +1,223 @@
+{
+  "studies": 400,
+  "worlds": {
+    "straight": {
+      "no earnings history": {
+        "bias": -3891,
+        "bias_simulation_error": 31,
+        "typical_error": 3941,
+        "coverage": 0.0,
+        "average_interval_width": 2512,
+        "could_not_be_fitted": 0
+      },
+      "simple": {
+        "bias": -120,
+        "bias_simulation_error": 31,
+        "typical_error": 637,
+        "coverage": 0.94,
+        "average_interval_width": 2372,
+        "could_not_be_fitted": 0
+      },
+      "published": {
+        "bias": -69,
+        "bias_simulation_error": 42,
+        "typical_error": 832,
+        "coverage": 0.94,
+        "average_interval_width": 3149,
+        "could_not_be_fitted": 0
+      },
+      "curved earnings": {
+        "bias": -79,
+        "bias_simulation_error": 42,
+        "typical_error": 842,
+        "coverage": 0.9375,
+        "average_interval_width": 3190,
+        "could_not_be_fitted": 0
+      },
+      "every pair": {
+        "bias": 87,
+        "bias_simulation_error": 49,
+        "typical_error": 987,
+        "coverage": 0.94,
+        "average_interval_width": 3792,
+        "could_not_be_fitted": 0
+      }
+    },
+    "curved": {
+      "no earnings history": {
+        "bias": -4487,
+        "bias_simulation_error": 33,
+        "typical_error": 4533,
+        "coverage": 0.0,
+        "average_interval_width": 2545,
+        "could_not_be_fitted": 0
+      },
+      "simple": {
+        "bias": -527,
+        "bias_simulation_error": 30,
+        "typical_error": 792,
+        "coverage": 0.8775,
+        "average_interval_width": 2397,
+        "could_not_be_fitted": 0
+      },
+      "published": {
+        "bias": -97,
+        "bias_simulation_error": 40,
+        "typical_error": 809,
+        "coverage": 0.945,
+        "average_interval_width": 3162,
+        "could_not_be_fitted": 0
+      },
+      "curved earnings": {
+        "bias": -102,
+        "bias_simulation_error": 41,
+        "typical_error": 821,
+        "coverage": 0.94,
+        "average_interval_width": 3219,
+        "could_not_be_fitted": 0
+      },
+      "every pair": {
+        "bias": 100,
+        "bias_simulation_error": 48,
+        "typical_error": 969,
+        "coverage": 0.9575,
+        "average_interval_width": 3833,
+        "could_not_be_fitted": 0
+      }
+    },
+    "pairs": {
+      "no earnings history": {
+        "bias": -4364,
+        "bias_simulation_error": 31,
+        "typical_error": 4408,
+        "coverage": 0.0,
+        "average_interval_width": 2551,
+        "could_not_be_fitted": 0
+      },
+      "simple": {
+        "bias": -314,
+        "bias_simulation_error": 30,
+        "typical_error": 672,
+        "coverage": 0.925,
+        "average_interval_width": 2366,
+        "could_not_be_fitted": 0
+      },
+      "published": {
+        "bias": -199,
+        "bias_simulation_error": 39,
+        "typical_error": 798,
+        "coverage": 0.9425,
+        "average_interval_width": 3063,
+        "could_not_be_fitted": 0
+      },
+      "curved earnings": {
+        "bias": -217,
+        "bias_simulation_error": 39,
+        "typical_error": 811,
+        "coverage": 0.9475,
+        "average_interval_width": 3109,
+        "could_not_be_fitted": 0
+      },
+      "every pair": {
+        "bias": -19,
+        "bias_simulation_error": 47,
+        "typical_error": 936,
+        "coverage": 0.96,
+        "average_interval_width": 3695,
+        "could_not_be_fitted": 0
+      }
+    }
+  },
+  "exploratory_typical_error_minus_every_pair": {
+    "straight": {
+      "no earnings history": {
+        "difference": 2954,
+        "ci95": [
+          2839,
+          3059
+        ]
+      },
+      "simple": {
+        "difference": -350,
+        "ci95": [
+          -445,
+          -263
+        ]
+      },
+      "published": {
+        "difference": -154,
+        "ci95": [
+          -218,
+          -99
+        ]
+      },
+      "curved earnings": {
+        "difference": -145,
+        "ci95": [
+          -211,
+          -86
+        ]
+      }
+    },
+    "curved": {
+      "no earnings history": {
+        "difference": 3564,
+        "ci95": [
+          3464,
+          3665
+        ]
+      },
+      "simple": {
+        "difference": -177,
+        "ci95": [
+          -263,
+          -93
+        ]
+      },
+      "published": {
+        "difference": -159,
+        "ci95": [
+          -210,
+          -111
+        ]
+      },
+      "curved earnings": {
+        "difference": -148,
+        "ci95": [
+          -198,
+          -100
+        ]
+      }
+    },
+    "pairs": {
+      "no earnings history": {
+        "difference": 3472,
+        "ci95": [
+          3382,
+          3565
+        ]
+      },
+      "simple": {
+        "difference": -264,
+        "ci95": [
+          -338,
+          -188
+        ]
+      },
+      "published": {
+        "difference": -138,
+        "ci95": [
+          -190,
+          -91
+        ]
+      },
+      "curved earnings": {
+        "difference": -126,
+        "ci95": [
+          -178,
+          -77
+        ]
+      }
+    }
+  }
+}

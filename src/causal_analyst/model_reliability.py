@@ -3,7 +3,8 @@
 Follows the second half of docs/specifications-plan.md. Training depends on
 pairs of covariates, so only the "every pair" model is right. The true effect is 0.
 
-    python -m causal_analyst.model_reliability
+    python -m causal_analyst.model_reliability           # about 35 minutes on 4 cores
+    python -m causal_analyst.model_reliability --saved   # seconds, from the saved studies
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from .fast import WeightedModel, resamples
 from .simulate import PAIR_WORLDS, Population, build_pair_population, draw_study
 from .specifications import MODELS, features
 
+RIGHT_MODEL = "every pair"
 STUDIES_PATH = Path("results/model_reliability_studies.json")
 
 
@@ -89,6 +91,29 @@ def summarise(studies: list[dict]) -> dict:
     return report
 
 
+def extra_error(studies: list[dict], draws: int = 5000, seed: int = 0) -> dict:
+    """Exploratory: each model's typical error minus the right model's, on the same studies."""
+    both = [s for s in studies if None not in s.values()]
+    picks = np.random.default_rng(seed).integers(0, len(both), (draws, len(both)))
+
+    def typical(values: np.ndarray) -> np.ndarray:
+        return np.sqrt((values**2).mean(axis=-1))
+
+    report: dict = {world: {} for world in PAIR_WORLDS}
+    for w, world in enumerate(PAIR_WORLDS):
+        right = np.array([s[RIGHT_MODEL]["effect"][w] for s in both])
+        for name in MODELS:
+            if name == RIGHT_MODEL:
+                continue
+            own = np.array([s[name]["effect"][w] for s in both])
+            low, high = np.quantile(typical(own[picks]) - typical(right[picks]), [0.025, 0.975])
+            report[world][name] = {
+                "difference": round(float(typical(own) - typical(right))),
+                "ci95": [round(float(low)), round(float(high))],
+            }
+    return report
+
+
 def run(population: Population, studies: int, draws: int) -> list[dict]:
     results, start = [], time.time()
     with ProcessPoolExecutor() as pool:
@@ -104,10 +129,18 @@ def main() -> None:
     parser.add_argument("--studies", type=int, default=400)
     parser.add_argument("--draws", type=int, default=200)
     parser.add_argument("--out", type=Path, default=Path("results/model_reliability.json"))
+    parser.add_argument("--saved", action="store_true", help="summarise the saved studies again")
     args = parser.parse_args()
-    studies = run(build_pair_population(load()[1]), args.studies, args.draws)
-    STUDIES_PATH.write_text(json.dumps(studies, separators=(",", ":")) + "\n")
-    report = {"studies": args.studies, "resamples": args.draws, "worlds": summarise(studies)}
+    if args.saved:
+        studies = json.loads(STUDIES_PATH.read_text())
+    else:
+        studies = run(build_pair_population(load()[1]), args.studies, args.draws)
+        STUDIES_PATH.write_text(json.dumps(studies, separators=(",", ":")) + "\n")
+    report = {
+        "studies": len(studies),
+        "worlds": summarise(studies),
+        "exploratory_typical_error_minus_every_pair": extra_error(studies),
+    }
     args.out.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
