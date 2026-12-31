@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import beta
 
 from .diagnostics import choose_model
 from .model_reliability import STUDIES_PATH
@@ -110,8 +111,51 @@ def assess_rule(studies: list[dict]) -> dict:
     return report
 
 
+def share(hits: np.ndarray) -> dict:
+    """A proportion with its exact (Clopper-Pearson) 95% interval."""
+    k, n = int(hits.sum()), len(hits)
+    low = beta.ppf(0.025, k, n - k + 1) if k else 0.0
+    high = beta.ppf(0.975, k + 1, n - k) if k < n else 1.0
+    return {
+        "count": k,
+        "rate": round(k / n, 4),
+        "ci95": [round(float(low), 4), round(float(high), 4)],
+    }
+
+
+def false_claims(studies: list[dict]) -> dict:
+    """How often "training helped" is claimed when it did nothing, by how the model is chosen.
+
+    Compares the balance rule and each single model with an analyst who tries the four
+    defensible models and reports the one they like.
+    """
+    chosen = picks(studies)
+    kept = [
+        (s, name)
+        for s, name in zip(studies, chosen, strict=True)
+        if name is not None and all(s[n] is not None for n in DEFENSIBLE)
+    ]
+    used, names = [s for s, _ in kept], [name for _, name in kept]
+    report: dict = {"studies": len(used), "worlds": {}}
+    for w, world in enumerate(PAIR_WORLDS):
+        always = {name: answers(used, [name] * len(used), w) for name in DEFENSIBLE}
+        claims = {name: answer["low"] > 0 for name, answer in always.items()}
+        rule = answers(used, names, w)["low"] > 0
+        any_claim = np.any(list(claims.values()), axis=0)
+        largest = np.max([answer["effect"] for answer in always.values()], axis=0)
+        report["worlds"][world] = {
+            "rule": share(rule),
+            "always": {name: share(claim) for name, claim in claims.items()},
+            "any_of_the_four": share(any_claim),
+            "only_with_free_choice": int((any_claim & ~rule).sum()),
+            "bias_of_the_largest_estimate": round(float(largest.mean())),
+        }
+    return report
+
+
 def main() -> None:
-    report = {"rule": assess_rule(json.loads(STUDIES_PATH.read_text()))}
+    studies = json.loads(STUDIES_PATH.read_text())
+    report = {"rule": assess_rule(studies), "false_claims": false_claims(studies)}
     Path("results/balance_rule.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 

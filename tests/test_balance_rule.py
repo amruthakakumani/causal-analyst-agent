@@ -1,7 +1,15 @@
 import numpy as np
 import pytest
 
-from causal_analyst.balance_rule import assess_rule, compare, holm, picks, quality
+from causal_analyst.balance_rule import (
+    assess_rule,
+    compare,
+    false_claims,
+    holm,
+    picks,
+    quality,
+    share,
+)
 from causal_analyst.specifications import MODELS
 
 
@@ -73,3 +81,25 @@ def test_sign_flip_test_rarely_fires_when_strategies_are_equal():
 
 def test_holm_by_hand():
     assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+
+
+def test_free_choice_claims_whatever_any_model_claims():
+    # The rule picks "simple" every time. Its interval clears zero in the first study only.
+    honest = {name: fitted(0, 0.5) for name in MODELS}
+    honest["simple"]["worst_imbalance"] = 0.1
+    both = {**honest, "simple": fitted(15, 0.1)}
+    tempting = {**honest, "every pair": fitted(40, 0.5)}
+    # A model outside the defensible four must not count as a claim.
+    careless = {**honest, "no earnings history": fitted(99, 0.9)}
+    result = false_claims([both, tempting, careless, honest])["worlds"]["pairs"]
+    assert result["rule"]["count"] == 1
+    assert result["any_of_the_four"]["count"] == 2
+    assert result["only_with_free_choice"] == 1
+    assert result["bias_of_the_largest_estimate"] == round((15 + 40) / 4)
+
+
+def test_exact_interval_matches_published_values():
+    # Zero of 100 has the known upper limit 1 - 0.025 ** (1 / 100).
+    assert share(np.zeros(100, bool))["ci95"] == [0, round(1 - 0.025 ** (1 / 100), 4)]
+    assert share(np.arange(100) < 10)["ci95"] == [0.0490, 0.1762]
+    assert share(np.ones(5, bool))["ci95"][1] == 1

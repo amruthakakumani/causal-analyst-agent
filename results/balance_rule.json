@@ -151,5 +151,172 @@
         "holm_p": 0.0004
       }
     }
+  },
+  "false_claims": {
+    "studies": 400,
+    "worlds": {
+      "straight": {
+        "rule": {
+          "count": 10,
+          "rate": 0.025,
+          "ci95": [
+            0.0121,
+            0.0455
+          ]
+        },
+        "always": {
+          "simple": {
+            "count": 4,
+            "rate": 0.01,
+            "ci95": [
+              0.0027,
+              0.0254
+            ]
+          },
+          "published": {
+            "count": 9,
+            "rate": 0.0225,
+            "ci95": [
+              0.0103,
+              0.0423
+            ]
+          },
+          "curved earnings": {
+            "count": 10,
+            "rate": 0.025,
+            "ci95": [
+              0.0121,
+              0.0455
+            ]
+          },
+          "every pair": {
+            "count": 13,
+            "rate": 0.0325,
+            "ci95": [
+              0.0174,
+              0.0549
+            ]
+          }
+        },
+        "any_of_the_four": {
+          "count": 16,
+          "rate": 0.04,
+          "ci95": [
+            0.023,
+            0.0641
+          ]
+        },
+        "only_with_free_choice": 6,
+        "bias_of_the_largest_estimate": 299
+      },
+      "curved": {
+        "rule": {
+          "count": 5,
+          "rate": 0.0125,
+          "ci95": [
+            0.0041,
+            0.0289
+          ]
+        },
+        "always": {
+          "simple": {
+            "count": 2,
+            "rate": 0.005,
+            "ci95": [
+              0.0006,
+              0.0179
+            ]
+          },
+          "published": {
+            "count": 5,
+            "rate": 0.0125,
+            "ci95": [
+              0.0041,
+              0.0289
+            ]
+          },
+          "curved earnings": {
+            "count": 5,
+            "rate": 0.0125,
+            "ci95": [
+              0.0041,
+              0.0289
+            ]
+          },
+          "every pair": {
+            "count": 5,
+            "rate": 0.0125,
+            "ci95": [
+              0.0041,
+              0.0289
+            ]
+          }
+        },
+        "any_of_the_four": {
+          "count": 7,
+          "rate": 0.0175,
+          "ci95": [
+            0.0071,
+            0.0357
+          ]
+        },
+        "only_with_free_choice": 2,
+        "bias_of_the_largest_estimate": 201
+      },
+      "pairs": {
+        "rule": {
+          "count": 2,
+          "rate": 0.005,
+          "ci95": [
+            0.0006,
+            0.0179
+          ]
+        },
+        "always": {
+          "simple": {
+            "count": 0,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0092
+            ]
+          },
+          "published": {
+            "count": 2,
+            "rate": 0.005,
+            "ci95": [
+              0.0006,
+              0.0179
+            ]
+          },
+          "curved earnings": {
+            "count": 2,
+            "rate": 0.005,
+            "ci95": [
+              0.0006,
+              0.0179
+            ]
+          },
+          "every pair": {
+            "count": 2,
+            "rate": 0.005,
+            "ci95": [
+              0.0006,
+              0.0179
+            ]
+          }
+        },
+        "any_of_the_four": {
+          "count": 3,
+          "rate": 0.0075,
+          "ci95": [
+            0.0015,
+            0.0218
+          ]
+        },
+        "only_with_free_choice": 1,
+        "bias_of_the_largest_estimate": 144
+      }
+    }
   }
 }
