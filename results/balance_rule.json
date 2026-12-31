@@ -1,0 +1,155 @@
+{
+  "rule": {
+    "studies": 400,
+    "no_model_allowed": 0,
+    "picked": {
+      "no earnings history": 0,
+      "simple": 0,
+      "published": 148,
+      "curved earnings": 121,
+      "every pair": 131
+    },
+    "worlds": {
+      "straight": {
+        "rule": {
+          "bias": -34,
+          "bias_simulation_error": 42,
+          "typical_error": 846,
+          "coverage": 0.945
+        },
+        "always": {
+          "simple": {
+            "bias": -120,
+            "bias_simulation_error": 31,
+            "typical_error": 637,
+            "coverage": 0.94
+          },
+          "published": {
+            "bias": -69,
+            "bias_simulation_error": 42,
+            "typical_error": 832,
+            "coverage": 0.94
+          },
+          "curved earnings": {
+            "bias": -79,
+            "bias_simulation_error": 42,
+            "typical_error": 842,
+            "coverage": 0.9375
+          },
+          "every pair": {
+            "bias": 87,
+            "bias_simulation_error": 49,
+            "typical_error": 987,
+            "coverage": 0.94
+          }
+        }
+      },
+      "curved": {
+        "rule": {
+          "bias": -60,
+          "bias_simulation_error": 42,
+          "typical_error": 842,
+          "coverage": 0.9475
+        },
+        "always": {
+          "simple": {
+            "bias": -527,
+            "bias_simulation_error": 30,
+            "typical_error": 792,
+            "coverage": 0.8775
+          },
+          "published": {
+            "bias": -97,
+            "bias_simulation_error": 40,
+            "typical_error": 809,
+            "coverage": 0.945
+          },
+          "curved earnings": {
+            "bias": -102,
+            "bias_simulation_error": 41,
+            "typical_error": 821,
+            "coverage": 0.94
+          },
+          "every pair": {
+            "bias": 100,
+            "bias_simulation_error": 48,
+            "typical_error": 969,
+            "coverage": 0.9575
+          }
+        }
+      },
+      "pairs": {
+        "rule": {
+          "bias": -169,
+          "bias_simulation_error": 41,
+          "typical_error": 836,
+          "coverage": 0.945
+        },
+        "always": {
+          "simple": {
+            "bias": -314,
+            "bias_simulation_error": 30,
+            "typical_error": 672,
+            "coverage": 0.925
+          },
+          "published": {
+            "bias": -199,
+            "bias_simulation_error": 39,
+            "typical_error": 798,
+            "coverage": 0.9425
+          },
+          "curved earnings": {
+            "bias": -217,
+            "bias_simulation_error": 39,
+            "typical_error": 811,
+            "coverage": 0.9475
+          },
+          "every pair": {
+            "bias": -19,
+            "bias_simulation_error": 47,
+            "typical_error": 936,
+            "coverage": 0.96
+          }
+        }
+      }
+    },
+    "rule_minus_always": {
+      "simple": {
+        "difference": 164,
+        "ci95": [
+          103,
+          226
+        ],
+        "p": 0.0001,
+        "holm_p": 0.0004
+      },
+      "published": {
+        "difference": 38,
+        "ci95": [
+          9,
+          75
+        ],
+        "p": 0.0061,
+        "holm_p": 0.0122
+      },
+      "curved earnings": {
+        "difference": 25,
+        "ci95": [
+          -5,
+          63
+        ],
+        "p": 0.1498,
+        "holm_p": 0.1498
+      },
+      "every pair": {
+        "difference": -101,
+        "ci95": [
+          -143,
+          -61
+        ],
+        "p": 0.0001,
+        "holm_p": 0.0004
+      }
+    }
+  }
+}
