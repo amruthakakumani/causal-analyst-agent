@@ -23,6 +23,8 @@ The naive comparison gets the sign wrong: it makes helpful training look harmful
 
 **Does the choice of model matter?** Yes. Four defensible propensity models put the effect anywhere from +$1,180 to +$1,842, and leaving out past earnings flips it to −$2,804. In 400 simulated studies, the published model's intervals held the truth 94% of the time even when it was too simple. [All five models](docs/specifications.md).
 
+**How should an analyst choose one?** By how alike it makes the groups, before looking at earnings. In the same simulated studies that rule never picked the misleading model, and its intervals held the truth 94.5% of the time. [Testing the rule](docs/balance-rule.md).
+
 ## Run it
 
 ```bash
@@ -46,7 +48,7 @@ pytest
 ## Next
 
 - [x] Check the intervals on [simulated studies with a known effect](docs/simulation.md)
-- [ ] Compare several propensity specifications and report all of them ([results](docs/specifications.md), one check of the balance rule left)
+- [x] Compare [several propensity specifications](docs/specifications.md), and test [the rule for choosing one](docs/balance-rule.md)
 - [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
 - [ ] Doubly robust estimator that combines regression and weighting
 - [ ] Matching, and trimming people with no comparable counterpart

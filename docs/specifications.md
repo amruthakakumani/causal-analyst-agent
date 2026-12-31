@@ -67,6 +67,7 @@ The other two versions of earnings are in [`results/model_reliability.json`](../
 ## What an analyst should take from this
 
 - Report the range across defensible models, not one number.
+- Choosing by balance [is a safe default](balance-rule.md), though not the most accurate one.
 - Check balance on important covariates even when the model leaves them out.
 - Do not add every possible term by default. Extra terms remove some bias but make the answer less steady.
 - All four defensible estimates are positive, but one interval includes zero and the others only just exclude it.
