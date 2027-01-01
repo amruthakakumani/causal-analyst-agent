@@ -1,0 +1,120 @@
+{
+  "outcome": "earnings in 1975, before the training",
+  "true_effect": 0,
+  "limit": 900,
+  "resamples": 500,
+  "experiment": {
+    "effect": 265,
+    "ci95": [
+      -300,
+      866
+    ],
+    "ci90": [
+      -212,
+      779
+    ],
+    "verdict": "passes"
+  },
+  "chosen_by_balance": "published",
+  "methods": {
+    "naive": {
+      "effect": -12119,
+      "ci95": [
+        -12576,
+        -11685
+      ],
+      "ci90": [
+        -12505,
+        -11763
+      ],
+      "verdict": "fails"
+    },
+    "regression": {
+      "effect": -1370,
+      "ci95": [
+        -1921,
+        -894
+      ],
+      "ci90": [
+        -1780,
+        -973
+      ],
+      "verdict": "fails"
+    },
+    "no earnings history": {
+      "effect": -5201,
+      "ci95": [
+        -5892,
+        -4519
+      ],
+      "ci90": [
+        -5778,
+        -4619
+      ],
+      "verdict": "fails",
+      "worst_imbalance": 1.0055,
+      "worst_item": "re74 is zero",
+      "effective_controls": 616.1
+    },
+    "simple": {
+      "effect": -1397,
+      "ci95": [
+        -1950,
+        -922
+      ],
+      "ci90": [
+        -1844,
+        -986
+      ],
+      "verdict": "fails",
+      "worst_imbalance": 0.5861,
+      "worst_item": "re74 is zero",
+      "effective_controls": 461.3
+    },
+    "published": {
+      "effect": -1469,
+      "ci95": [
+        -2579,
+        -589
+      ],
+      "ci90": [
+        -2369,
+        -712
+      ],
+      "verdict": "fails",
+      "worst_imbalance": 0.1142,
+      "worst_item": "age",
+      "effective_controls": 105.7
+    },
+    "curved earnings": {
+      "effect": -1455,
+      "ci95": [
+        -2573,
+        -580
+      ],
+      "ci90": [
+        -2353,
+        -688
+      ],
+      "verdict": "fails",
+      "worst_imbalance": 0.1211,
+      "worst_item": "age",
+      "effective_controls": 101.3
+    },
+    "every pair": {
+      "effect": -1537,
+      "ci95": [
+        -3219,
+        -350
+      ],
+      "ci90": [
+        -2895,
+        -531
+      ],
+      "verdict": "fails",
+      "worst_imbalance": 0.229,
+      "worst_item": "age",
+      "effective_controls": 63.6
+    }
+  }
+}

@@ -3,7 +3,7 @@
 Follows docs/placebo-plan.md. The true answer is zero, so anything else is a
 difference between the groups that the method failed to remove.
 
-    python -m causal_analyst.placebo    # under a minute
+    python -m causal_analyst.placebo    # about 25 seconds
 """
 
 from __future__ import annotations

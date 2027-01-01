@@ -25,6 +25,8 @@ The naive comparison gets the sign wrong: it makes helpful training look harmful
 
 **How should an analyst choose one?** By how alike it makes the groups, before looking at earnings. In the same simulated studies that rule never picked the misleading model, and its intervals held the truth 94.5% of the time. [Testing the rule](docs/balance-rule.md).
 
+**A warning sign:** training cannot change earnings from before it, yet every method finds an "effect" on 1975 earnings, about −$1,400 even with the best adjustments. The experiment does not. Adjusting for one year of past earnings leaves a real difference between the groups. [The placebo test](docs/placebo.md).
+
 ## Run it
 
 ```bash
@@ -42,14 +44,14 @@ pytest
 ## Limits
 
 - **One dataset.** Doing well here does not show that weighting wins in general.
-- **Unmeasured differences stay hidden.** Every method here assumes the recorded covariates capture what matters. Only the experiment can check that.
+- **Unmeasured differences stay hidden.** Every method here assumes the recorded covariates capture what matters. The placebo test gives a reason to doubt it, and only the experiment can check it fully.
 - **The AI agent is not built yet.**
 
 ## Next
 
 - [x] Check the intervals on [simulated studies with a known effect](docs/simulation.md)
 - [x] Compare [several propensity specifications](docs/specifications.md), and test [the rule for choosing one](docs/balance-rule.md)
-- [ ] Placebo test: "effect" on 1975 earnings, before the training, which should be zero
+- [ ] Placebo test on 1975 earnings, before the training ([every method fails it](docs/placebo.md); measuring how well the test works is next)
 - [ ] Doubly robust estimator that combines regression and weighting
 - [ ] Matching, and trimming people with no comparable counterpart
 - [ ] Sensitivity analysis: how strong would a hidden confounder have to be?
